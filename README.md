@@ -223,12 +223,13 @@ Outputs: `result` (`pass`, `fail` or `error`) and `report` (path to the Markdown
 
 ## Coding agents
 
-`prwitness init` installs two skills in the [Agent Skills](https://agentskills.io/specification) format:
+`prwitness init` installs three skills in the [Agent Skills](https://agentskills.io/specification) format:
 
 | Skill            | Purpose                                                                                  |
 | ---------------- | ---------------------------------------------------------------------------------------- |
 | `prwitness-verify` | Run `verify`, read findings, fix causes, verify again. Never edit tests to hide findings |
 | `prwitness-intent` | Write and confirm an intent before coding                                                |
+| `prwitness-bisect` | Find the commit that introduced a regression: binary search, measuring each candidate     |
 
 They go to `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex and other clients). If your repo has an `AGENTS.md`, `init` appends a short section for agents without skill support.
 
