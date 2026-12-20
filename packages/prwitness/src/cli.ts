@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Command, Option } from "commander";
 import { ensureChromium } from "./browser.js";
-import { loadConfig, loadIntent, UserError } from "./config.js";
+import { loadConfig, loadIntent, parseRounds, UserError } from "./config.js";
 import { loadCoverageMap } from "./coverage.js";
 import { changedFiles, repoRoot, resolveRef, snapshotWorkingTree } from "./git.js";
 import { analyzeImpact } from "./impact.js";
@@ -60,7 +60,7 @@ program
       .filter(Boolean),
   )
   .option("--all-flows", "run every flow")
-  .option("--rounds <n>", "rounds per arm", (v) => Number.parseInt(v, 10))
+  .option("--rounds <n>", "rounds per arm (whole number, at least 5)", parseRounds)
   .addOption(format)
   .action(
     async (opts: {
